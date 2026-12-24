@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palet: petrol sebagai warna buku, kuning stabilo untuk penanda, koral untuk yang perlu perhatian. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --panel: #eef4f3;
+  --ink: #10262b;
+  --muted: #4c6267;
+  --line: #cbd8d7;
+  --petrol: #0f5a66;
+  --on-petrol: #ffffff;
+  --frame: #0c3d46;
+  --frame-2: #15525d;
+  --ok: #1a7048;
+  --ok-soft: #e0f2e8;
+  --bad: #b93a22;
+  --bad-soft: #fcebe6;
+}
+.dark {
+  color-scheme: dark;
+  --page: #0a1c21;
+  --panel: #112c33;
+  --ink: #e9f2f1;
+  --muted: #a3babc;
+  --line: #28474e;
+  --petrol: #7fd0da;
+  --on-petrol: #08272d;
+  --frame: #0c3139;
+  --frame-2: #184853;
+  --ok: #74d6a1;
+  --ok-soft: #123a2b;
+  --bad: #ff9c85;
+  --bad-soft: #43231d;
+}
+
+@theme inline {
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-head: "Zilla Slab", ui-serif, Georgia, serif;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-petrol: var(--petrol);
+  --color-on-petrol: var(--on-petrol);
+  --color-frame: var(--frame);
+  --color-frame-2: var(--frame-2);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-marker: #ffe045;
+  --color-coral: #ff8a70;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  .font-head,
+  h1,
+  h2,
+  h3 {
+    font-variant-numeric: lining-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--petrol);
+    outline-offset: 2px;
+  }
+  .on-frame :focus-visible {
+    outline-color: #ffe045;
+  }
+  mark {
+    background: #ffe045;
+    color: #10262b;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+  dialog::backdrop {
+    background: rgb(4 20 24 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Di layar kecil label roda terlalu kecil untuk dibaca; daftar topik di bawahnya menggantikan. */
+@media (max-width: 639px) {
+  .wheel-label {
+    display: none;
+  }
+}
